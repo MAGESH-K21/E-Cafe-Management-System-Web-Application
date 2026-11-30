@@ -5,9 +5,12 @@
     $pwd = $_POST["pwd"];
 
     $query = "SELECT c_id,c_username,c_firstname,c_lastname FROM customer WHERE
-    c_username = '$username' AND c_pwd = '$pwd' LIMIT 0,1";
+    c_username = ? AND c_pwd = ? LIMIT 0,1";
 
-    $result = $mysqli -> query($query);
+    $stmt = $mysqli -> prepare($query);
+    $stmt -> bind_param("ss", $username, $pwd);
+    $stmt -> execute();
+    $result = $stmt -> get_result();
     if($result -> num_rows == 1){
         //customer login
         $row = $result -> fetch_array();
